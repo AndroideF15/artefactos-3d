@@ -99,7 +99,7 @@
 
 
 
-<input type="hidden" name="_subject" value="Artefactos 3D - Cotización página web">
+<input type="hidden" name="_template" value="table"><input type="hidden" name="_subject" value="Artefactos 3D - Cotización página web">
 
 
 
@@ -139,7 +139,11 @@
 
 
 
-const correoDirecto = document.getElementById('correo-directo');
+const correoDirecto = document.getElementById('correo-directo');
+const solicitud = correoDirecto.closest('form');
+const asunto = solicitud.elements.namedItem('_subject');
+const servicio = solicitud.elements.namedItem('Servicio');
+servicio.addEventListener('change', () => { asunto.value = asunto.defaultValue.split(' | ')[0] + ' | ' + servicio.value; });
 
 
 
