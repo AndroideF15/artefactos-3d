@@ -131,7 +131,29 @@
 
 
 
-<div class="wide" style="text-align:center"><a id="correo-directo" class="link" style="margin-top:0" href="mailto:reparacionesffm@gmail.com?subject=Artefactos%203D%20-%20Cotizaci%C3%B3n%20p%C3%A1gina%20web">Enviar desde mi correo</a><p style="margin:4px auto;font-size:13px">Se abrirá un borrador con tus datos. Puedes adjuntar tu referencia antes de enviarlo.</p></div><small class="wide">Tu información será utilizada únicamente para contactarte sobre tu cotización.</small></form></section>
+<div class="wide" style="text-align:center"><a id="correo-directo" class="link" style="margin-top:0" href="mailto:reparacionesffm@gmail.com?subject=Artefactos%203D%20-%20Cotizaci%C3%B3n%20p%C3%A1gina%20web">Enviar desde mi correo</a><p style="margin:4px auto;font-size:13px">Se abrirá un borrador con tus datos. Puedes adjuntar tu referencia antes de enviarlo.</p></div><small class="wide">Tu información será utilizada únicamente para contactarte sobre tu cotización.</small></form><div id="cotizar-instagram" style="max-width:560px;margin:32px auto 0">
+<a class="btn secondary" href="https://www.instagram.com/arte.factos3d/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px">
+<span aria-hidden="true" style="display:inline-block;width:18px;height:18px;border:2px solid currentColor;border-radius:5px;text-align:center;font:14px/13px sans-serif">◦</span>
+Cotiza por Instagram · @arte.factos3d
+</a>
+<p style="margin:12px auto">Abre nuestro perfil y pulsa «Mensaje». Puedes copiar y pegar este texto:</p>
+<textarea id="mensaje-instagram" readonly aria-label="Mensaje sugerido para Instagram" rows="3" style="width:100%;padding:10px;background:#090c0e;color:#f2f6f7;border:1px solid #45565c;border-radius:8px;font:inherit">Hola, estuve revisando su página web y me gustaría cotizar un producto.</textarea>
+<button type="button" class="btn secondary" id="copiar-instagram" style="margin:8px auto">Copiar mensaje</button>
+<span id="estado-instagram" role="status"></span>
+</div>
+<script>
+document.querySelector('#copiar-instagram').addEventListener('click', async () => {
+  const mensaje = document.querySelector('#mensaje-instagram');
+  const estado = document.querySelector('#estado-instagram');
+  try {
+    await navigator.clipboard.writeText(mensaje.value);
+    estado.textContent = 'Mensaje copiado.';
+  } catch {
+    mensaje.select();
+    estado.textContent = 'Copia el texto seleccionado.';
+  }
+});
+</script></section>
 
 
 
